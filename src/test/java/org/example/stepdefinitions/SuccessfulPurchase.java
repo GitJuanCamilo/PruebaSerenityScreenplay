@@ -1,17 +1,14 @@
 package org.example.stepdefinitions;
 
-import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 
 import net.serenitybdd.screenplay.Actor;
-import net.serenitybdd.screenplay.actors.OnStage;
-import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Open;
 
-import org.example.questions.ValidarTextoElementoQuestion;
+import org.example.questions.ValidateQuestionElementText;
 import org.example.tasks.*;
 import org.example.utils.CSVReader;
 
@@ -22,11 +19,11 @@ import ui.SauceDemoPage;
 import java.util.*;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.*;
-import static ui.SauceDemoPage.*;
 
 public class SuccessfulPurchase {
 
     @Managed
+            (options = "--start-maximized; --incognito")
     WebDriver driver;
 
     private Actor usuario = Actor.named("Usuario");
@@ -74,6 +71,6 @@ public class SuccessfulPurchase {
     // Verificar la confirmación de la compra
     @Then("el usuario debería ver la confirmación de la compra")
     public void el_usuario_deberia_ver_la_confirmacion_de_la_compra() {
-        usuario.should(seeThat(ValidarTextoElementoQuestion.delElemento(SauceDemoPage.CONFIRMATION)));
+        usuario.should(seeThat(ValidateQuestionElementText.delElemento(SauceDemoPage.CONFIRMATION)));
     }
 }

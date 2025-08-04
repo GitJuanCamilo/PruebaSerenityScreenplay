@@ -7,14 +7,13 @@ import net.serenitybdd.screenplay.targets.Target;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ValidarTextoElementoQuestion implements Question<String> {
+public class ValidateQuestionElementText implements Question<String> {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ValidarTextoElementoQuestion.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ValidateQuestionElementText.class);
 
     private final Target elemento;
 
-    public ValidarTextoElementoQuestion(Target elemento) {
-
+    public ValidateQuestionElementText(Target elemento) {
         this.elemento = elemento;
     }
 
@@ -25,8 +24,8 @@ public class ValidarTextoElementoQuestion implements Question<String> {
         return textoElemento;
     }
 
-    public static ValidarTextoElementoQuestion delElemento(Target elemento) {
-        return new ValidarTextoElementoQuestion(elemento);
+    public static ValidateQuestionElementText delElemento(Target elemento) {
+        return new ValidateQuestionElementText(elemento);
     }
 }
 
